@@ -1,0 +1,12 @@
+
+services:
+  - type: web
+    name: xss-hijack-lab
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:10000 app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+    autoDeploy: true

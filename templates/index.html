@@ -1,0 +1,24 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="card p-4 shadow">
+    <h2>👋 Xin chào {{ user.username }}!</h2>
+    <p><strong>ID đăng nhập:</strong> <code>{{ user.id_hash }}</code></p>
+    <a href="/login" class="btn btn-sm btn-outline-danger float-end">Đăng xuất</a>
+
+    <h4 class="mt-4">💬 Gửi bình luận (có lỗ hổng XSS)</h4>
+    <form method="POST" class="mb-3">
+        <input name="comment" class="form-control" placeholder="Nội dung bình luận..." required>
+        <button class="btn btn-primary mt-2">Gửi</button>
+    </form>
+
+    <h4>Bình luận gần đây:</h4>
+    {% for c in comments %}
+    <div class="border p-2 mb-2" data-user="{{ c.id_hash }}">
+        <strong>{{ c.username }}:</strong>
+        <span>{{ c.comment | safe }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+
+{
+  "users": [
+    {"id": 1, "username": "hacker", "id_hash": "hacker123id"},
+    {"id": 2, "username": "victim1", "id_hash": "victim1id"},
+    {"id": 3, "username": "victim2", "id_hash": "victim2id"}
+  ],
+  "comments": []
+}

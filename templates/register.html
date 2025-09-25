@@ -1,0 +1,23 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="card p-4 shadow">
+    <h2 class="mb-3">📝 Đăng ký tài khoản</h2>
+    {% if message %}
+    <div class="alert alert-info">{{ message }}</div>
+    {% endif %}
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Tên người dùng</label>
+            <input name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">ID đăng nhập (bí mật)</label>
+            <input name="id_hash" class="form-control" required>
+        </div>
+        <button class="btn btn-success">Đăng ký</button>
+        <a href="/login" class="btn btn-link">Quay lại đăng nhập</a>
+    </form>
+</div>
+{% endblock %}
